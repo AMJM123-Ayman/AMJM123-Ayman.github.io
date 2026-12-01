@@ -327,3 +327,22 @@ footer a:hover { color: var(--text); }
 .palette li[aria-selected="true"] small { color: var(--accent-text); }
 .palette .group { padding: 10px 12px 4px; font: 500 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-subtle); cursor: default; }
 .palette .empty { color: var(--text-muted); cursor: default; }
+
+/* Featured open-source project */
+.project-featured { border-color: rgb(109 74 255 / .45); background: linear-gradient(180deg, rgb(109 74 255 / .07), transparent 40%), var(--bg-raised); }
+.project-featured .project-index { color: var(--accent-text); }
+.project-shot { display: block; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border-strong); }
+.project-shot img { width: 100%; height: auto; transition: transform 700ms var(--ease-emphasis); }
+.project-shot:hover img { transform: scale(1.03); }
+@media (min-width: 901px) {
+  .project-featured { flex-basis: min(940px, 88vw); display: grid; grid-template-columns: 1fr 1.05fr; column-gap: var(--space-6); row-gap: var(--space-4); align-content: start; }
+  .project-featured > * { grid-column: 1; }
+  .project-featured .project-shot { grid-column: 2; grid-row: 1 / span 6; align-self: center; }
+  .project-featured .project-badge-row, .project-featured .badge { justify-self: start; }
+}
+@media (min-width: 901px) {
+  /* the pinned section must fit one screen */
+  .work { padding: 88px 0 var(--space-7); }
+  .work-pin { gap: var(--space-6); }
+  .work .project { padding: var(--space-6) var(--space-7); }
+}

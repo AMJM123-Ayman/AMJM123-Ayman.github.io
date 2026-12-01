@@ -313,6 +313,7 @@ if (hasGsap && !reduce) {
     { g: 'Actions', t: 'Trace a request in .NET', hint: 'demo', run: () => { scrollToTarget('#trace'); $('[data-stack="net"]').click(); } },
     { g: 'Actions', t: 'Trace a request in Laravel', hint: 'demo', run: () => { scrollToTarget('#trace'); $('[data-stack="php"]').click(); } },
     { g: 'Actions', t: 'Trace a request in NestJS', hint: 'demo', run: () => { scrollToTarget('#trace'); $('[data-stack="node"]').click(); } },
+    { g: 'Links', t: 'Open PulseBoard source code', hint: 'github.com', run: () => open('https://github.com/AMJM123-Ayman/pulseboard', '_blank', 'noopener') },
     { g: 'Links', t: 'Open GitHub profile', hint: 'github.com', run: () => open('https://github.com/AMJM123-Ayman', '_blank', 'noopener') },
     { g: 'Links', t: 'Open LinkedIn', hint: 'linkedin.com', run: () => open('https://www.linkedin.com/in/ayman-ashraf-jaber-08a841382/', '_blank', 'noopener') },
     { g: 'Links', t: 'Send an email', hint: 'mailto', run: () => { location.href = 'mailto:albatiha123@gmail.com'; } },
