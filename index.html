@@ -14,13 +14,18 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236D4AFF'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EAJ%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
   <script>document.documentElement.classList.remove('no-js');</script>
-  <script src="assets/main.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+  <script type="module" src="assets/main.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- ===== Navigation ===== -->
   <header class="nav" id="nav">
@@ -31,18 +36,17 @@
       </a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#stack">Stack</a></li>
-        <li><a href="#approach">Approach</a></li>
+        <li><a href="#trace">Request trace</a></li>
         <li><a href="#work">Work</a></li>
+        <li><a href="#github">GitHub</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-right">
-        <a class="icon-link" href="https://github.com/AMJM123-Ayman" aria-label="GitHub" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-        </a>
-        <a class="icon-link" href="https://www.linkedin.com/in/ayman-ashraf-jaber-08a841382/" aria-label="LinkedIn" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-        </a>
-        <a class="btn btn-primary btn-sm" href="#contact">Let's talk</a>
+        <button class="kbd-btn" id="palette-open" aria-label="Open command menu" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Search</span><kbd>Ctrl K</kbd>
+        </button>
+        <a class="btn btn-primary btn-sm magnetic" href="#contact">Let's talk</a>
         <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -53,12 +57,12 @@
   <main id="main">
     <!-- ===== Hero ===== -->
     <section class="hero" id="top">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-grain" aria-hidden="true"></div>
+      <canvas class="hero-gl" id="hero-gl" aria-hidden="true"></canvas>
+      <div class="hero-fallback" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy">
           <span class="chip" data-enter style="--i:0"><span class="dot"></span>Open to roles &amp; freelance</span>
-          <h1 data-enter style="--i:1">Ayman Ashraf <span class="accent">Jaber</span></h1>
+          <h1 id="hero-title">Ayman Ashraf <span class="accent">Jaber</span></h1>
           <p class="role" data-enter style="--i:2">
             Software engineer building with
             <span class="rotator" id="rotator" data-words=".NET|PHP|Node.js">.NET</span>
@@ -69,8 +73,8 @@
             Clean boundaries, tested behaviour, code the next engineer can read.
           </p>
           <div class="hero-cta" data-enter style="--i:4">
-            <a class="btn btn-primary" href="#work">See my work <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-secondary" href="#contact">Get in touch</a>
+            <a class="btn btn-primary magnetic" href="#work">See my work <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary magnetic" href="#trace">Trace a request</a>
           </div>
           <div class="hero-meta" data-enter style="--i:5">
             <div><span>Based in</span>Egypt · remote-ready</div>
@@ -88,52 +92,61 @@
               <button class="tab" role="tab" aria-selected="false" data-tab="ts">orders.controller.ts</button>
             </div>
           </div>
-          <pre class="code" id="code" role="tabpanel" aria-live="off"></pre>
+          <pre class="code" id="code" role="tabpanel"></pre>
           <div class="window-status"><span><span class="ok">●</span> <span id="status-lang">C# 15 · ASP.NET Core</span></span><span id="status-pos">UTF-8</span></div>
         </div>
       </div>
+      <a class="scroll-cue" href="#stack" aria-label="Scroll to stack"><span></span></a>
     </section>
+
+    <!-- ===== Marquee ===== -->
+    <div class="marquee" aria-label="Technologies">
+      <div class="marquee-track">
+        <ul>
+          <li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>SQL Server</li><li>PHP</li><li>Laravel</li><li>MySQL</li>
+          <li>Node.js</li><li>TypeScript</li><li>NestJS</li><li>Express</li><li>Next.js</li><li>REST</li><li>OpenAPI</li><li>JWT</li><li>Clean Architecture</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>SQL Server</li><li>PHP</li><li>Laravel</li><li>MySQL</li>
+          <li>Node.js</li><li>TypeScript</li><li>NestJS</li><li>Express</li><li>Next.js</li><li>REST</li><li>OpenAPI</li><li>JWT</li><li>Clean Architecture</li>
+        </ul>
+      </div>
+    </div>
 
     <!-- ===== Stack ===== -->
     <section class="block" id="stack">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Stack</span>
-          <h2>Three ecosystems, one standard.</h2>
+          <span class="eyebrow">01 — Stack</span>
+          <h2 class="split">Three ecosystems, one standard.</h2>
           <p>I pick the platform that fits the problem — and hold every codebase to the same bar for architecture, security and tests.</p>
         </div>
 
         <div class="stacks">
-          <article class="card stack reveal" style="--i:0">
+          <article class="card stack tilt reveal" style="--i:0">
             <div class="stack-top">
-              <div class="stack-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#512BD4"/><text x="12" y="15.5" font-family="Geist, sans-serif" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">.NET</text></svg>
-              </div>
-              <span class="label">Primary</span>
+              <div class="stack-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#512BD4"/><text x="12" y="15.5" font-family="Geist, sans-serif" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">.NET</text></svg></div>
+              <span class="label">C# 15</span>
             </div>
             <h3>.NET</h3>
             <p>REST APIs and business systems in ASP.NET Core, data access with Entity Framework Core, layered with Clean Architecture.</p>
             <ul class="tags"><li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>SQL Server</li></ul>
           </article>
 
-          <article class="card stack reveal" style="--i:1">
+          <article class="card stack tilt reveal" style="--i:1">
             <div class="stack-top">
-              <div class="stack-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="7" fill="#777BB4"/><text x="12" y="14.6" font-family="Geist, sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">php</text></svg>
-              </div>
-              <span class="label">Primary</span>
+              <div class="stack-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="7" fill="#777BB4"/><text x="12" y="14.6" font-family="Geist, sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">php</text></svg></div>
+              <span class="label">PHP 8</span>
             </div>
             <h3>PHP</h3>
             <p>Laravel applications end to end — Eloquent models, queued jobs, notifications and secure REST endpoints on MySQL.</p>
             <ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>Queues</li></ul>
           </article>
 
-          <article class="card stack reveal" style="--i:2">
+          <article class="card stack tilt reveal" style="--i:2">
             <div class="stack-top">
-              <div class="stack-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7z" fill="#5FA04E"/><text x="12" y="14.8" font-family="Geist, sans-serif" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">JS</text></svg>
-              </div>
-              <span class="label">Primary</span>
+              <div class="stack-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7z" fill="#5FA04E"/><text x="12" y="14.8" font-family="Geist, sans-serif" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">JS</text></svg></div>
+              <span class="label">TypeScript</span>
             </div>
             <h3>Node.js</h3>
             <p>Typed services with NestJS and Express, and full-stack products with Next.js — TypeScript from the API to the UI.</p>
@@ -157,12 +170,56 @@
       </div>
     </section>
 
+    <!-- ===== Request trace ===== -->
+    <section class="block" id="trace">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 — Request trace</span>
+          <h2 class="split">Follow one request through the backend.</h2>
+          <p>The same <span class="mono accent-text">POST /orders</span>, three stacks. Pick one and watch the request move through each layer — with the code that runs there.</p>
+        </div>
+
+        <div class="trace reveal">
+          <div class="trace-top">
+            <div class="seg" role="tablist" aria-label="Choose a stack">
+              <button role="tab" aria-selected="true" data-stack="net">.NET</button>
+              <button role="tab" aria-selected="false" data-stack="php">Laravel</button>
+              <button role="tab" aria-selected="false" data-stack="node">NestJS</button>
+            </div>
+            <div class="trace-actions">
+              <span class="trace-time mono" id="trace-time">0 ms</span>
+              <button class="btn btn-secondary btn-sm" id="trace-replay">↻ Replay</button>
+            </div>
+          </div>
+
+          <ol class="lanes" id="lanes">
+            <li data-step="0"><span class="lane-num mono">01</span><b>Request</b><small data-k="label"></small></li>
+            <li data-step="1"><span class="lane-num mono">02</span><b>Auth</b><small data-k="label"></small></li>
+            <li data-step="2"><span class="lane-num mono">03</span><b>Validate</b><small data-k="label"></small></li>
+            <li data-step="3"><span class="lane-num mono">04</span><b>Logic</b><small data-k="label"></small></li>
+            <li data-step="4"><span class="lane-num mono">05</span><b>Data</b><small data-k="label"></small></li>
+            <li data-step="5"><span class="lane-num mono">06</span><b>Response</b><small data-k="label"></small></li>
+            <span class="packet" id="packet" aria-hidden="true"></span>
+            <span class="rail" aria-hidden="true"><span class="rail-fill" id="rail-fill"></span></span>
+          </ol>
+
+          <div class="trace-detail">
+            <div>
+              <span class="label" id="trace-layer">Request</span>
+              <p id="trace-desc"></p>
+            </div>
+            <pre class="code small" id="trace-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Approach ===== -->
     <section class="block" id="approach">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Approach</span>
-          <h2>How I structure a system.</h2>
+          <span class="eyebrow">03 — Approach</span>
+          <h2 class="split">How I structure a system.</h2>
           <p>The same layering in every stack, so business rules stay independent of frameworks and databases.</p>
         </div>
         <div class="steps reveal" id="steps">
@@ -171,69 +228,108 @@
           <div class="step" style="--i:2"><span class="bar"></span><span class="num">03 · INFRASTRUCTURE</span><h3>Data &amp; services</h3><p>EF Core, Eloquent or Prisma, migrations, email, storage and queues.</p></div>
           <div class="step" style="--i:3"><span class="bar"></span><span class="num">04 · PRESENTATION</span><h3>APIs &amp; UI</h3><p>Controllers and endpoints, auth middleware, OpenAPI and consistent errors.</p></div>
         </div>
-        <div class="principles reveal">
-          <span>SOLID</span><span>Dependency injection</span><span>RESTful conventions</span><span>Normalized data</span><span>Defensive security</span>
+      </div>
+    </section>
+
+    <!-- ===== Work (pinned horizontal on desktop) ===== -->
+    <section class="work" id="work">
+      <div class="work-pin" id="work-pin">
+        <div class="container work-head">
+          <div>
+            <span class="eyebrow">04 — Selected work</span>
+            <h2 class="split">Systems I've built.</h2>
+          </div>
+          <p>Client and private projects — the code isn't public, so here's what each one does and how it's built.</p>
+        </div>
+        <div class="work-track" id="work-track">
+          <article class="card project">
+            <div class="project-index mono">01 / 03</div>
+            <span class="badge">.NET · Enterprise backend</span>
+            <h3>E-Commerce &amp; Inventory Management API</h3>
+            <p>A REST API on Clean Architecture with role-based access, a full order lifecycle and concurrency-safe inventory updates, documented with OpenAPI.</p>
+            <div class="diagram" aria-hidden="true">
+              <span>Client</span><i></i><span>API</span><i></i><span>Orders</span><i></i><span class="db">SQL Server</span>
+            </div>
+            <ul class="features">
+              <li>Clean Architecture with domain-driven patterns</li>
+              <li>JWT access + refresh tokens, fine-grained permissions</li>
+              <li>EF Core with indexing and transactions</li>
+              <li>Centralized validation and error handling</li>
+            </ul>
+            <div class="project-foot"><ul class="tags"><li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>JWT</li></ul><span class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private work</span></div>
+          </article>
+
+          <article class="card project">
+            <div class="project-index mono">02 / 03</div>
+            <span class="badge">PHP · Full-stack platform</span>
+            <h3>Multi-Tenant Business Operations &amp; CRM</h3>
+            <p>A platform for organizational workflows, customer relationships and invoicing, with background workers for documents and notifications.</p>
+            <div class="diagram" aria-hidden="true">
+              <span>Web</span><i></i><span>Laravel</span><i></i><span>Queue</span><i></i><span class="db">MySQL</span>
+            </div>
+            <ul class="features">
+              <li>Optimized MySQL schema for multi-tenant data</li>
+              <li>Queued jobs for PDF invoices and notifications</li>
+              <li>Rate-limited API endpoints and secure webhooks</li>
+              <li>Role-based dashboards with analytics</li>
+            </ul>
+            <div class="project-foot"><ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>REST</li></ul><span class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private work</span></div>
+          </article>
+
+          <article class="card project">
+            <div class="project-index mono">03 / 03</div>
+            <span class="badge">.NET · Performance</span>
+            <h3>Concurrent Data Ingestion Service</h3>
+            <p>An asynchronous service that parses, validates and batch-inserts high-volume transaction data with low latency and tight memory limits.</p>
+            <div class="diagram" aria-hidden="true">
+              <span>Producer</span><i></i><span>Channel</span><i></i><span>Batcher</span><i></i><span class="db">SQL Server</span>
+            </div>
+            <ul class="features">
+              <li>Producer–consumer pipeline with Channels and Tasks</li>
+              <li>Bulk inserts that bypass ORM overhead</li>
+              <li>Retries with exponential backoff and a circuit breaker</li>
+              <li>Structured logging and health checks</li>
+            </ul>
+            <div class="project-foot"><ul class="tags"><li>C#</li><li>.NET</li><li>Concurrency</li></ul><span class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private work</span></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== Work ===== -->
-    <section class="block" id="work">
+    <!-- ===== Terminal ===== -->
+    <section class="block" id="terminal-section">
+      <div class="container terminal-grid">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 — Everyday tools</span>
+          <h2 class="split">At home in three CLIs.</h2>
+          <p>Scaffolding a resource looks different in each ecosystem. The habits stay the same: generate, migrate, test, ship.</p>
+        </div>
+        <div class="terminal reveal" id="terminal">
+          <div class="window-bar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="mono term-title">ayman@dev — zsh</span></div>
+          <pre class="term-body" id="term-body" aria-live="off"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GitHub live ===== -->
+    <section class="block" id="github">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Selected work</span>
-          <h2>Systems I've built.</h2>
-          <p>Client and private projects — the code isn't public, so here's what each one does and how it's built.</p>
+          <span class="eyebrow">06 — Live from GitHub</span>
+          <h2 class="split">Fresh from the API.</h2>
+          <p>Loaded in your browser from <span class="mono">api.github.com</span> just now — not hard-coded.</p>
         </div>
-
-        <div class="projects">
-          <article class="card project reveal">
-            <div class="project-meta">
-              <span class="badge">.NET · Enterprise backend</span>
-              <h3>E-Commerce &amp; Inventory Management API</h3>
-              <p>A REST API built on Clean Architecture with role-based access, a full order lifecycle and concurrency-safe inventory updates, documented with OpenAPI.</p>
-              <ul class="tags"><li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>SQL Server</li><li>JWT</li></ul>
-              <span class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private / client work</span>
-            </div>
-            <ul class="features">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>Clean Architecture with domain-driven patterns</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>JWT access and refresh tokens with fine-grained permissions</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>EF Core on SQL Server with indexing and transactions</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>Centralized validation and error handling</li>
-            </ul>
-          </article>
-
-          <article class="card project reveal">
-            <div class="project-meta">
-              <span class="badge">PHP · Full-stack platform</span>
-              <h3>Multi-Tenant Business Operations &amp; CRM</h3>
-              <p>A web platform for organizational workflows, customer relationships and invoicing, with background workers for documents and notifications.</p>
-              <ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>REST API</li><li>JavaScript</li></ul>
-              <span class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private / client work</span>
-            </div>
-            <ul class="features">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>Optimized MySQL schema for multi-tenant data</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>Queued jobs for PDF invoices and notifications</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>Rate-limited API endpoints and secure webhooks</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>Role-based dashboards with analytics</li>
-            </ul>
-          </article>
-
-          <article class="card project reveal">
-            <div class="project-meta">
-              <span class="badge">.NET · Performance</span>
-              <h3>Concurrent Data Ingestion Service</h3>
-              <p>An asynchronous service that parses, validates and batch-inserts high-volume transaction data with low latency and tight memory limits.</p>
-              <ul class="tags"><li>C#</li><li>.NET</li><li>SQL Server</li><li>Concurrency</li></ul>
-              <span class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private / client work</span>
-            </div>
-            <ul class="features">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>Producer–consumer pipeline with Channels and Tasks</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>Bulk batch inserts that bypass ORM overhead</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>Retries with exponential backoff and a circuit breaker</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>Structured logging and health checks</li>
-            </ul>
-          </article>
+        <div class="gh reveal" id="gh" data-user="AMJM123-Ayman">
+          <div class="card gh-profile">
+            <img id="gh-avatar" alt="" width="64" height="64">
+            <div><b id="gh-name">Ayman Ashraf Jaber</b><a class="link mono" id="gh-login" href="https://github.com/AMJM123-Ayman" target="_blank" rel="noopener">@AMJM123-Ayman</a></div>
+            <dl class="gh-stats">
+              <div><dt>Public repos</dt><dd id="gh-repos">—</dd></div>
+              <div><dt>Followers</dt><dd id="gh-followers">—</dd></div>
+              <div><dt>On GitHub since</dt><dd id="gh-since">—</dd></div>
+            </dl>
+          </div>
+          <ul class="gh-repos" id="gh-list"><li class="card gh-skel"></li><li class="card gh-skel"></li></ul>
         </div>
       </div>
     </section>
@@ -242,8 +338,8 @@
     <section class="block" id="contact">
       <div class="container contact-grid">
         <div class="reveal">
-          <span class="eyebrow">Contact</span>
-          <p class="contact-big">Have a backend to build or a team to join? Let's talk.</p>
+          <span class="eyebrow">07 — Contact</span>
+          <p class="contact-big split">Have a backend to build or a team to join? Let's talk.</p>
           <div class="copy-chip"><span id="email-text">albatiha123@gmail.com</span><button type="button" id="copy-btn">Copy</button></div>
           <ul class="contact-list">
             <li><a href="mailto:albatiha123@gmail.com"><span><small>Email</small>albatiha123@gmail.com</span><span aria-hidden="true">↗</span></a></li>
@@ -266,9 +362,19 @@
   <footer>
     <div class="container">
       <span>© <span id="year">2026</span> Ayman Ashraf Jaber</span>
-      <span class="mono">.NET · PHP · Node.js</span>
+      <span class="mono">Press <kbd>Ctrl K</kbd> to jump anywhere</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
+
+  <!-- ===== Command palette ===== -->
+  <dialog class="palette" id="palette" aria-label="Command menu">
+    <div class="palette-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="palette-input" placeholder="Jump to a section or run an action…" autocomplete="off" aria-controls="palette-list">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="palette-list" role="listbox"></ul>
+  </dialog>
 </body>
 </html>
