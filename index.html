@@ -8,7 +8,7 @@
   <meta name="author" content="Ayman Ashraf Jaber">
   <meta name="theme-color" content="#0A0A0B">
   <meta property="og:title" content="Ayman Ashraf Jaber | Software Engineer">
-  <meta property="og:description" content="Backend developer from Egypt. APIs and the systems behind them in ASP.NET Core, Laravel and NestJS. Featured project: PulseBoard, an uptime monitor built on .NET 11.">
+  <meta property="og:description" content="Backend developer from Egypt. APIs and the systems behind them in ASP.NET Core, Laravel and NestJS. Featured projects: Bookly, a booking system for clinics and salons, and PulseBoard, an uptime monitor. Both on .NET 11.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://amjm123-ayman.github.io/">
   <meta property="og:site_name" content="Ayman Ashraf Jaber">
@@ -248,11 +248,31 @@
             <span class="eyebrow">Selected work</span>
             <h2 class="split">Projects</h2>
           </div>
-          <p>PulseBoard is open source, so you can read the code. The other three were for clients, so I can only describe them.</p>
+          <p>Bookly and PulseBoard are open source, so you can read the code. The other three were for clients, so I can only describe them.</p>
         </div>
         <div class="work-track" id="work-track">
           <article class="card project project-featured">
-            <div class="project-index mono">01 / 04 · Open source</div>
+            <div class="project-index mono">01 / 05 · Open source</div>
+            <span class="badge">.NET 11 · Blazor SaaS</span>
+            <h3>Bookly: online booking for clinics and salons</h3>
+            <a class="project-shot" href="https://github.com/AMJM123-Ayman/bookly" target="_blank" rel="noopener">
+              <img src="assets/bookly.png" alt="Bookly calendar for a dental clinic, one column per dentist with the day's bookings" width="1200" height="717" loading="lazy">
+            </a>
+            <p>Every business gets a booking page and a calendar for its staff. Customers pick a service, a person and a time without making an account, then get a confirmation with a calendar invite and a reminder the day before.</p>
+            <ul class="features">
+              <li>No double booking: a concurrency token on each staff calendar, tested with 8 requests at once</li>
+              <li>Slot finder that works in the business's time zone, including the days clocks change</li>
+              <li>One database for every business, kept apart by EF Core query filters</li>
+              <li>Live Blazor calendar, signed links for customers, email outbox with .ics invites</li>
+              <li>42 tests and a Docker build in GitHub Actions</li>
+            </ul>
+            <div class="project-foot">
+              <ul class="tags"><li>Blazor</li><li>EF Core 11</li><li>ASP.NET Core</li></ul>
+              <a class="btn btn-primary btn-sm" href="https://github.com/AMJM123-Ayman/bookly" target="_blank" rel="noopener">View code <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="card project project-featured">
+            <div class="project-index mono">02 / 05 · Open source</div>
             <span class="badge">.NET 11 · Full-stack SaaS</span>
             <h3>PulseBoard: uptime monitoring and status pages</h3>
             <a class="project-shot" href="https://github.com/AMJM123-Ayman/pulseboard" target="_blank" rel="noopener">
@@ -273,7 +293,7 @@
           </article>
 
           <article class="card project">
-            <div class="project-index mono">02 / 04</div>
+            <div class="project-index mono">03 / 05</div>
             <span class="badge">.NET · Enterprise backend</span>
             <h3>E-Commerce &amp; Inventory Management API</h3>
             <p>A REST API on Clean Architecture with role-based access, a full order lifecycle and concurrency-safe inventory updates, documented with OpenAPI.</p>
@@ -290,7 +310,7 @@
           </article>
 
           <article class="card project">
-            <div class="project-index mono">03 / 04</div>
+            <div class="project-index mono">04 / 05</div>
             <span class="badge">PHP · Full-stack platform</span>
             <h3>Multi-Tenant Business Operations &amp; CRM</h3>
             <p>A platform for organizational workflows, customer relationships and invoicing, with background workers for documents and notifications.</p>
@@ -307,7 +327,7 @@
           </article>
 
           <article class="card project">
-            <div class="project-index mono">04 / 04</div>
+            <div class="project-index mono">05 / 05</div>
             <span class="badge">.NET · Performance</span>
             <h3>Concurrent Data Ingestion Service</h3>
             <p>An asynchronous service that parses, validates and batch-inserts high-volume transaction data with low latency and tight memory limits.</p>
