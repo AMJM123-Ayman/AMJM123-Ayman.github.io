@@ -346,3 +346,5 @@ footer a:hover { color: var(--text); }
   .work-pin { gap: var(--space-6); }
   .work .project { padding: var(--space-6) var(--space-7); }
 }
+
+.project-links { display: inline-flex; gap: 8px; align-items: center; }
