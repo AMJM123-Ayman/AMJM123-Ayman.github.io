@@ -3,7 +3,7 @@
 
 export const codeSamples = {
   cs: { status: 'C# 15 · ASP.NET Core', tokens: [
-    ['c', '// Minimal API — results, auth, validation\n'],
+    ['c', '// Orders endpoint: auth + validation\n'],
     ['k', 'var '], ['', 'orders = app.'], ['f', 'MapGroup'], ['', '('], ['s', '"/api/orders"'], ['', ')\n'],
     ['', '    .'], ['f', 'RequireAuthorization'], ['', '();\n\n'],
     ['', 'orders.'], ['f', 'MapPost'], ['', '('], ['s', '"/"'], ['', ', '], ['k', 'async '], ['', '(\n'],
@@ -16,7 +16,7 @@ export const codeSamples = {
     ['', '    });\n'],
   ]},
   php: { status: 'PHP 8 · Laravel', tokens: [
-    ['c', '// Laravel — form request validation + queued job\n'],
+    ['c', '// store an order, then queue the invoice\n'],
     ['k', 'class '], ['t', 'OrderController '], ['k', 'extends '], ['t', 'Controller\n'],
     ['', '{\n'],
     ['', '    '], ['k', 'public function '], ['f', 'store'], ['', '('], ['t', 'StoreOrderRequest '], ['n', '$request'], ['', ')\n'],
@@ -30,7 +30,7 @@ export const codeSamples = {
     ['', '}\n'],
   ]},
   ts: { status: 'TypeScript · NestJS', tokens: [
-    ['c', '// NestJS — guarded controller with DTO validation\n'],
+    ['c', '// orders controller (JWT guard + DTO)\n'],
     ['', '@'], ['f', 'Controller'], ['', '('], ['s', "'orders'"], ['', ')\n'],
     ['', '@'], ['f', 'UseGuards'], ['', '('], ['t', 'JwtAuthGuard'], ['', ')\n'],
     ['k', 'export class '], ['t', 'OrdersController '], ['', '{\n'],
@@ -44,7 +44,7 @@ export const codeSamples = {
   ]},
 };
 
-// One request — POST /orders — through six layers, per stack.
+// POST /orders through six layers, per stack.
 export const traceData = {
   net: { steps: [
     { label: 'Kestrel → routing', desc: 'Kestrel accepts the HTTPS request and the router matches it to the POST endpoint in the /api/orders group.', code: [
@@ -59,7 +59,7 @@ export const traceData = {
       ['k', 'if '], ['', '(!product.'], ['f', 'TryReserve'], ['', '(cmd.Quantity))\n'], ['', '    '], ['k', 'return new '], ['t', 'OutOfStock'], ['', '(product.Id);'] ] },
     { label: 'EF Core → SQL Server', desc: 'EF Core saves the order and the stock change in one transaction; a rowversion column guards against concurrent updates.', code: [
       ['', 'db.Orders.'], ['f', 'Add'], ['', '(order);\n'], ['k', 'await '], ['', 'db.'], ['f', 'SaveChangesAsync'], ['', '(ct);  '], ['c', '// one transaction\n'], ['c', '// DbUpdateConcurrencyException → 409'] ] },
-    { label: '201 Created', desc: 'The endpoint maps the result to a typed response — 201 with a Location header, or ProblemDetails for errors.', code: [
+    { label: '201 Created', desc: 'The endpoint maps the result to a typed response: 201 with a Location header, or ProblemDetails for errors.', code: [
       ['', 'HTTP/2 '], ['s', '201 Created\n'], ['', 'Location: /orders/9f2c…\n\n'], ['', '{ "id": "9f2c…", "status": "Pending", "total": 59.98 }'] ] },
   ]},
   php: { steps: [
