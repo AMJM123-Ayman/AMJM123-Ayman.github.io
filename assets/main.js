@@ -312,7 +312,6 @@ if (hasGsap && !reduce) {
     { g: 'Actions', t: 'Copy email address', hint: 'copy', run: copyEmail },
     { g: 'Actions', t: 'Trace a request in .NET', hint: 'demo', run: () => { scrollToTarget('#trace'); $('[data-stack="net"]').click(); } },
     { g: 'Actions', t: 'Trace a request in Laravel', hint: 'demo', run: () => { scrollToTarget('#trace'); $('[data-stack="php"]').click(); } },
-    { g: 'Actions', t: 'Trace a request in NestJS', hint: 'demo', run: () => { scrollToTarget('#trace'); $('[data-stack="node"]').click(); } },
     { g: 'Links', t: 'Open Bookly source code', hint: 'github.com', run: () => open('https://github.com/AMJM123-Ayman/bookly', '_blank', 'noopener') },
     { g: 'Links', t: 'Open PulseBoard source code', hint: 'github.com', run: () => open('https://github.com/AMJM123-Ayman/pulseboard', '_blank', 'noopener') },
     { g: 'Links', t: 'Open GitHub profile', hint: 'github.com', run: () => open('https://github.com/AMJM123-Ayman', '_blank', 'noopener') },

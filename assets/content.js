@@ -29,19 +29,6 @@ export const codeSamples = {
     ['', '    }\n'],
     ['', '}\n'],
   ]},
-  ts: { status: 'TypeScript · NestJS', tokens: [
-    ['c', '// orders controller (JWT guard + DTO)\n'],
-    ['', '@'], ['f', 'Controller'], ['', '('], ['s', "'orders'"], ['', ')\n'],
-    ['', '@'], ['f', 'UseGuards'], ['', '('], ['t', 'JwtAuthGuard'], ['', ')\n'],
-    ['k', 'export class '], ['t', 'OrdersController '], ['', '{\n'],
-    ['', '  '], ['k', 'constructor'], ['', '('], ['k', 'private readonly '], ['', 'orders: '], ['t', 'OrdersService'], ['', ') {}\n\n'],
-    ['', '  @'], ['f', 'Post'], ['', '()\n'],
-    ['', '  '], ['k', 'async '], ['f', 'create'], ['', '(@'], ['f', 'Body'], ['', '() dto: '], ['t', 'CreateOrderDto'], ['', ') {\n'],
-    ['', '    '], ['k', 'const '], ['', 'order = '], ['k', 'await this'], ['', '.orders.'], ['f', 'place'], ['', '(dto);\n'],
-    ['', '    '], ['k', 'return '], ['', '{ id: order.id, status: order.status };\n'],
-    ['', '  }\n'],
-    ['', '}\n'],
-  ]},
 };
 
 // POST /orders through six layers, per stack.
@@ -76,20 +63,6 @@ export const traceData = {
     { label: 'JsonResource 201', desc: 'OrderResource shapes the JSON so the API contract never leaks database columns.', code: [
       ['', 'HTTP/1.1 '], ['s', '201 Created\n\n'], ['', '{ "data": { "id": 812, "status": "pending", "total": "59.98" } }'] ] },
   ]},
-  node: { steps: [
-    { label: 'Express adapter → route', desc: 'NestJS (on its Express adapter) routes the POST to OrdersController.create.', code: [
-      ['', '@'], ['f', 'Controller'], ['', '('], ['s', "'orders'"], ['', ')\n'], ['k', 'export class '], ['t', 'OrdersController '], ['', '{ @'], ['f', 'Post'], ['', '() '], ['f', 'create'], ['', '() {} }'] ] },
-    { label: 'JwtAuthGuard', desc: 'A guard verifies the JWT and attaches the user; a roles guard checks permissions.', code: [
-      ['', '@'], ['f', 'UseGuards'], ['', '('], ['t', 'JwtAuthGuard'], ['', ', '], ['t', 'RolesGuard'], ['', ')\n'], ['', '@'], ['f', 'Roles'], ['', '('], ['s', "'customer'"], ['', ')'] ] },
-    { label: 'ValidationPipe + DTO', desc: 'The global ValidationPipe turns the body into a typed DTO and rejects bad input with 400.', code: [
-      ['k', 'export class '], ['t', 'CreateOrderDto '], ['', '{\n'], ['', '  @'], ['f', 'IsInt'], ['', '() @'], ['f', 'Min'], ['', '(1) productId: '], ['t', 'number'], ['', ';\n'], ['', '  @'], ['f', 'IsInt'], ['', '() @'], ['f', 'Max'], ['', '(100) quantity: '], ['t', 'number'], ['', ';\n}'] ] },
-    { label: 'OrdersService', desc: 'The injected service applies the stock rules and throws a typed ConflictException when stock runs out.', code: [
-      ['k', 'if '], ['', '(product.stock < dto.quantity)\n'], ['', '  '], ['k', 'throw new '], ['t', 'ConflictException'], ['', '('], ['s', "'Out of stock'"], ['', ');'] ] },
-    { label: 'Transaction → database', desc: 'The order and the stock update are written in one database transaction.', code: [
-      ['k', 'await this'], ['', '.db.'], ['f', '$transaction'], ['', '(['], ['', '\n'], ['', '  '], ['k', 'this'], ['', '.db.order.'], ['f', 'create'], ['', '({ data }),\n'], ['', '  '], ['k', 'this'], ['', '.db.product.'], ['f', 'update'], ['', '({ where, data: { stock: { decrement: qty } } }),\n'], ['', ']);'] ] },
-    { label: 'Interceptor → 201', desc: 'An interceptor shapes the response; exceptions become consistent JSON errors via an exception filter.', code: [
-      ['', 'HTTP/1.1 '], ['s', '201 Created\n\n'], ['', '{ "id": "ord_7Kq…", "status": "PENDING" }'] ] },
-  ]},
 };
 
 export const terminalScript = [
@@ -101,9 +74,4 @@ export const terminalScript = [
   { out: '   INFO  Model [app/Models/Order.php] created successfully.', cls: 'ok' },
   { out: '   INFO  Migration [..._create_orders_table.php] created successfully.', cls: 'ok' },
   { out: '   INFO  Controller [app/Http/Controllers/OrderController.php] created successfully.', cls: 'ok', wait: 400 },
-  { cmd: 'npx nest g resource orders' },
-  { out: '? What transport layer do you use? REST API', cls: 'd' },
-  { out: 'CREATE src/orders/orders.controller.ts', cls: 'ok' },
-  { out: 'CREATE src/orders/orders.service.ts', cls: 'ok' },
-  { out: 'UPDATE src/app.module.ts', cls: 'ok', wait: 400 },
 ];

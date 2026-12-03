@@ -1,6 +1,6 @@
 # aymanjaber.runasp.net
 
-Personal portfolio of **Ayman Ashraf Jaber** — software engineer working across **.NET**, **PHP** and **Node.js**.
+Personal portfolio of **Ayman Ashraf Jaber** — software engineer working in **.NET** and **PHP**.
 
 **Live:** https://aymanjaber.runasp.net
 
@@ -10,7 +10,7 @@ Hand-written HTML, CSS and JavaScript (ES modules) — no framework, no build st
 - `assets/styles.css` — design tokens (dark theme, .NET violet accent, Geist type) and components
 - `assets/gl.js` — WebGL hero: a domain-warped noise shader that follows the cursor; pauses off-screen
 - `assets/main.js` — GSAP + ScrollTrigger + SplitText animation, Lenis smooth scroll, pinned horizontal projects, 3D tilt and magnetic buttons, interactive request trace, typing terminal, live GitHub data, `Ctrl K` command palette
-- `assets/content.js` — code samples, request-trace steps (.NET / Laravel / NestJS) and terminal script
+- `assets/content.js` — code samples, request-trace steps (.NET / Laravel) and terminal script
 
 Libraries load from jsDelivr: GSAP 3.15.1, Lenis 1.3.30.
 Motion respects `prefers-reduced-motion`; the page still works if the CDN or WebGL is unavailable.
