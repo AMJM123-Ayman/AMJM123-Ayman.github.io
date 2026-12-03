@@ -60,7 +60,7 @@ export function startHeroGL(canvas, { reduce = false } = {}) {
   const uTime = gl.getUniformLocation(prog, 'uTime');
   const uMouse = gl.getUniformLocation(prog, 'uMouse');
 
-  const scale = 0.5; // render at half resolution — it's a soft field
+  const scale = 0.5; // half resolution is enough, the field is blurry anyway
   const resize = () => {
     const w = Math.max(1, Math.floor(canvas.clientWidth * scale));
     const h = Math.max(1, Math.floor(canvas.clientHeight * scale));

@@ -228,7 +228,7 @@
         <div class="steps reveal" id="steps">
           <div class="step" style="--i:0"><span class="bar"></span><span class="num">01 · DOMAIN</span><h3>Business rules</h3><p>Entities, value objects and the rules they enforce. No framework code here.</p></div>
           <div class="step" style="--i:1"><span class="bar"></span><span class="num">02 · APPLICATION</span><h3>Use cases</h3><p>Workflows, DTOs, validation and interfaces for everything external.</p></div>
-          <div class="step" style="--i:2"><span class="bar"></span><span class="num">03 · INFRASTRUCTURE</span><h3>Data &amp; services</h3><p>EF Core, Eloquent or Prisma, migrations, email, storage and queues.</p></div>
+          <div class="step" style="--i:2"><span class="bar"></span><span class="num">03 · INFRASTRUCTURE</span><h3>Data &amp; services</h3><p>EF Core or Eloquent, migrations, email, file storage and queues.</p></div>
           <div class="step" style="--i:3"><span class="bar"></span><span class="num">04 · PRESENTATION</span><h3>APIs &amp; UI</h3><p>Controllers and endpoints, auth middleware, OpenAPI and consistent errors.</p></div>
         </div>
       </div>
@@ -289,51 +289,51 @@
 
           <article class="card project">
             <div class="project-index mono">03 / 05</div>
-            <span class="badge">.NET · Enterprise backend</span>
+            <span class="badge">.NET · Client project</span>
             <h3>E-Commerce &amp; Inventory Management API</h3>
-            <p>A REST API on Clean Architecture with role-based access, a full order lifecycle and concurrency-safe inventory updates, documented with OpenAPI.</p>
+            <p>The backend for an online store: products, orders through their whole lifecycle, and stock that stays correct when two orders hit the same item at once. Documented with OpenAPI.</p>
             <div class="diagram" aria-hidden="true">
               <span>Client</span><i></i><span>API</span><i></i><span>Orders</span><i></i><span class="db">SQL Server</span>
             </div>
             <ul class="features">
-              <li>Clean Architecture with domain-driven patterns</li>
-              <li>JWT access + refresh tokens, fine-grained permissions</li>
-              <li>EF Core with indexing and transactions</li>
-              <li>Centralized validation and error handling</li>
+              <li>Order and stock rules kept in the domain layer, away from EF Core</li>
+              <li>JWT access and refresh tokens, with permissions per role</li>
+              <li>Stock changes and the order saved in one transaction</li>
+              <li>One place for validation, so every error comes back in the same shape</li>
             </ul>
             <div class="project-foot"><ul class="tags"><li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>JWT</li></ul><span class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private work</span></div>
           </article>
 
           <article class="card project">
             <div class="project-index mono">04 / 05</div>
-            <span class="badge">PHP · Full-stack platform</span>
-            <h3>Multi-Tenant Business Operations &amp; CRM</h3>
-            <p>A platform for organizational workflows, customer relationships and invoicing, with background workers for documents and notifications.</p>
+            <span class="badge">PHP · Client project</span>
+            <h3>Multi-tenant CRM and invoicing</h3>
+            <p>A Laravel app several companies share: each one manages its own customers, workflows and invoices, and PDFs and notifications are generated in the background.</p>
             <div class="diagram" aria-hidden="true">
               <span>Web</span><i></i><span>Laravel</span><i></i><span>Queue</span><i></i><span class="db">MySQL</span>
             </div>
             <ul class="features">
-              <li>Optimized MySQL schema for multi-tenant data</li>
-              <li>Queued jobs for PDF invoices and notifications</li>
-              <li>Rate-limited API endpoints and secure webhooks</li>
-              <li>Role-based dashboards with analytics</li>
+              <li>One MySQL database, every table scoped to its company</li>
+              <li>Invoice PDFs and notifications run as queued jobs</li>
+              <li>Rate limits on the API and signed webhooks</li>
+              <li>Dashboards that change with the user's role</li>
             </ul>
             <div class="project-foot"><ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>REST</li></ul><span class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private work</span></div>
           </article>
 
           <article class="card project">
             <div class="project-index mono">05 / 05</div>
-            <span class="badge">.NET · Performance</span>
+            <span class="badge">.NET · Client project</span>
             <h3>Concurrent Data Ingestion Service</h3>
-            <p>An asynchronous service that parses, validates and batch-inserts high-volume transaction data with low latency and tight memory limits.</p>
+            <p>A background service that takes in large volumes of transaction data, validates it and writes it to SQL Server in batches, fast and within a tight memory budget.</p>
             <div class="diagram" aria-hidden="true">
               <span>Producer</span><i></i><span>Channel</span><i></i><span>Batcher</span><i></i><span class="db">SQL Server</span>
             </div>
             <ul class="features">
-              <li>Producer–consumer pipeline with Channels and Tasks</li>
-              <li>Bulk inserts that bypass ORM overhead</li>
-              <li>Retries with exponential backoff and a circuit breaker</li>
-              <li>Structured logging and health checks</li>
+              <li>Reading, checking and writing run as separate stages connected by Channels</li>
+              <li>Rows go in with bulk inserts instead of one EF Core save per record</li>
+              <li>Retries with backoff, and a circuit breaker when the database is struggling</li>
+              <li>Structured logs and a health check endpoint</li>
             </ul>
             <div class="project-foot"><ul class="tags"><li>C#</li><li>.NET</li><li>Concurrency</li></ul><span class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private work</span></div>
           </article>
@@ -346,8 +346,8 @@
       <div class="container terminal-grid">
         <div class="section-head reveal">
           <span class="eyebrow">Everyday tools</span>
-          <h2 class="split">Same task, three CLIs</h2>
-          <p>Creating a new resource in each of the three. The commands differ, the steps are basically the same.</p>
+          <h2 class="split">Same task, two CLIs</h2>
+          <p>Scaffolding an orders feature in .NET and in Laravel. Different commands, pretty much the same steps.</p>
         </div>
         <div class="terminal reveal" id="terminal">
           <div class="window-bar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="mono term-title">Windows PowerShell</span></div>
